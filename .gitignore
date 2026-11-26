@@ -40,7 +40,12 @@ Thumbs.db
 *.swo
 *~
 .idea/
-.vscode/
+
+# VS Code: ignore local files, track shared workspace configuration
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
 *.log
 
 data/
