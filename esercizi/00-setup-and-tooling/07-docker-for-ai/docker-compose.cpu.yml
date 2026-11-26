@@ -1,0 +1,57 @@
+services:
+  ai-dev:
+    image: ai-engineering:cpu
+
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+
+    user: "1000:1000"
+
+    environment:
+      HOME: /tmp/jupyter-home
+      JUPYTER_RUNTIME_DIR: /tmp/jupyter-home/runtime
+      JUPYTER_DATA_DIR: /tmp/jupyter-home/data
+      JUPYTER_CONFIG_DIR: /tmp/jupyter-home/config
+
+    working_dir: /workspace
+
+    volumes:
+      # Esercizi personali: lettura e scrittura
+      - ../../../esercizi:/workspace
+
+      # Materiale originale del corso: sola lettura
+      - ../../../phases:/course/phases:ro
+
+      # Modelli e dataset persistenti
+      - ${HOME}/models:/models
+      - ${HOME}/datasets:/data
+
+    ports:
+      - "127.0.0.1:8888:8888"
+
+    stdin_open: true
+    tty: true
+
+    command: >
+      sh -c "mkdir -p
+      /tmp/jupyter-home/runtime
+      /tmp/jupyter-home/data
+      /tmp/jupyter-home/config
+      && exec jupyter notebook
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser"
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  qdrant_data:
