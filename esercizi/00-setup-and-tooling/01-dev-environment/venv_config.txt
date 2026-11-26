@@ -1,0 +1,17 @@
+- uv is the fastest Python package manager (10-100x faster than pip). It handles virtual environments, Python versions, and dependency resolution in one tool.
+
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+uv python install 3.12
+
+cd your-project
+uv venv
+source .venv/bin/activate
+
+- Install packages:
+uv pip install torch numpy
+
+- Create a project with pyproject.toml in one step:
+uv init my-ai-project
+cd my-ai-project
+uv add torch numpy matplotlib
