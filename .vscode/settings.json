@@ -17,7 +17,7 @@
 
     "ruff.lint.run": "onSave",
 
-    "editor.rulers": [88, 120],
+    "editor.rulers": [88],
     "editor.tabSize": 4,
     "editor.insertSpaces": true,
     "editor.renderWhitespace": "trailing",
